@@ -1,0 +1,27 @@
+[
+  {
+    "CityName": "Galway",
+    "Lat": "53.271944",
+    "Lon": "-9.048889"
+  },
+  {
+    "CityName": "Dublin",
+    "Lat": "53.35",
+    "Lon": "-6.260278"
+  },
+  {
+    "CityName": "Why",
+    "Lat": "32.237833",
+    "Lon": "-112.736664"
+  },
+  {
+    "CityName": "Whynot",
+    "Lat": "35.532167",
+    "Lon": "-79.753972"
+  },
+  {
+    "CityName": "Bielefeld",
+    "Lat": "52.021111",
+    "Lon": "8.534722"
+  }
+]
