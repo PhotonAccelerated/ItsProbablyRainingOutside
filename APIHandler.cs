@@ -50,8 +50,7 @@ namespace ItsProbablyRainingOutside {
 		// API Requester code
 		public string RequestBuilder(string lat, string lon)
 		{
-			string request = "";
-			request.Concat(API_URL);
+			string request = API_URL;
 			request.Concat("forecast?");
 
 			request.Concat($"latitude={lat}");
@@ -65,6 +64,9 @@ namespace ItsProbablyRainingOutside {
 
 			request.Concat("&current=");
 			request.Concat("temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m");
+
+			request.Concat("&daily=");
+			request.Concat("temperature_2m_max,temperature_2m_min,weather_code");
 
 			return request;
 		}
