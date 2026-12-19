@@ -5,6 +5,58 @@
 
     <!-- OK I guess I should start laying it out -->
     
+    <!--
     
+    div vertical container
+        hamburbger men you
+    
+        header thingy
+        div horizontal container
+            image (square aspect)
+            div vertical container
+                div horizontal container
+                    weather summary (align left) (sunny, rainy, etc) (copy this table off the weather website)
+                    city name / lat/lon pair (align right)
+                div horizontal container with separators
+                    temperature
+                    humidity
+                    wind speed
+                    wind direction (degrees, compass direction)
+                div horizontal container
+                    feels like {apparent temp}
+        
+        div vertical container
+            hourly
+            div horizontal container (scrollable)
+            
+                array:
+                div vertical container
+                    image
+                    div horizontal container
+                        maxtemp uparrow
+                        mintemp downarrow
+    
+        div vertical container
+            daily
+            div horizontal container (scrollable)
+                array:
+                div vertical container
+                    image
+                    div horizontal container
+                        maxtemp uparrow
+                        mintemp downarrow
+        
+        
+        YES I AM WRITING THIS IN HTML PSEUDOCODE DO NOT STOP ME I REFUSE TO USE FIGMA
+        I WANT TO USE PENPOT BUT IT'D TAKE TOO LONG
+        THERE ARE NO GOOD ALTERNATIVES FOR LINUX YES I CHECKED
+        YES I AM WRITING THIS ON WINDOWS
+        NO I REFUSE TO USE THIS FOR ANY LONGER THAN NECESSARY.
+    
+    -->
+
+    <VerticalStackLayout>
+        <Label Text="test" />
+    </VerticalStackLayout>
 
 </ContentPage>
