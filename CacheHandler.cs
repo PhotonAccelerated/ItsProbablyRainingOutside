@@ -29,11 +29,11 @@ namespace ItsProbablyRainingOutside
             }
         }
 
-        APIResponse? cache;
+        public APIResponse? Cache { get; private set; }
 
         public void Update(APIResponse newData)
         {
-
+            Cache = newData;
         }
     }
 }
