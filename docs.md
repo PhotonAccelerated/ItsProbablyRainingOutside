@@ -23,3 +23,15 @@
 - TemperatureUnit: enum (celsius, fahrenheit)
 - WindSpeedUnit: enum (kmh, ms, mph, kn)
 - Theme: enum (light, dark, trian)
+- DefaultCity: string
+
+#### Flow
+- init:
+- CacheHandler initializes as singleton
+- APIHandler initializes
+- update:
+- APIHandler receives update request (either taking city name or lat/lon parameters)
+- APIHandler.BuildRequest() runs
+- Check if params passed is different from cached params AND check if timer has run out
+- APIHandler.Update() runs and makes the request
+- CacheHandler.Update is called
