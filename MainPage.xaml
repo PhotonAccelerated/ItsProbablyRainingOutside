@@ -56,7 +56,58 @@
     -->
 
     <VerticalStackLayout>
-        <Label Text="test" />
+        <HorizontalStackLayout>
+            <Image>
+                
+            </Image>
+            <VerticalStackLayout>
+                <HorizontalStackLayout>
+                    <Label
+                        x:Name="WeatherSummary"
+                        Text="Weather Summary Placeholder" />
+                    <Label
+                        x:Name="Location"
+                        Text="City Name" />
+                </HorizontalStackLayout>
+                
+                <HorizontalStackLayout>
+                    <Label
+                        x:Name="Temperature"
+                        Text="9C" />
+                    <Label 
+                        x:Name="Humidity"
+                        Text="69%" />
+                    <Label
+                        x:Name="WindSpeed"
+                        Text="5km/h" />
+                    <Label
+                        x:Name="WindDirection"
+                        Text="3dN" />
+                </HorizontalStackLayout>
+
+                <Label 
+                    x:Name="ApparentTemperature"
+                    Text="Feels like (apparent temp)" />
+            </VerticalStackLayout>
+        </HorizontalStackLayout>
+
+        <VerticalStackLayout>
+            <Label Text="Hourly" />
+            <HorizontalStackLayout
+                x:Name="HourlyWeather"
+                >
+                 
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
+
+        <VerticalStackLayout>
+            <Label Text="Daily" />
+            <HorizontalStackLayout
+                x:Name="DailyWeather"
+                >
+
+            </HorizontalStackLayout>
+        </VerticalStackLayout>
     </VerticalStackLayout>
 
 </ContentPage>
