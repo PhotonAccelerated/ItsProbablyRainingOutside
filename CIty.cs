@@ -6,9 +6,9 @@ namespace ItsProbablyRainingOutside
 {   
     public class City
     {
-        string CityName;
-        string Lat { get; set; }
-        string Lon { get; set; }
+        public string CityName;
+        public string Lat { get; set; }
+        public string Lon { get; set; }
 
 
         public City(string name, string lat, string lon)

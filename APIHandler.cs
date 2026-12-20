@@ -6,7 +6,7 @@ namespace ItsProbablyRainingOutside {
 	public class APIHandler
 	{
 		// Define a list of latitude and longitude pairs corresponding to different cities
-		List<City>? CityList;
+		public List<City>? CityList { get; private set; }
 
 		// Genuinely this sucks I don't even get minimum wage and I'm paying 9000 euros to work
 		// Pay me and I'll make you a better product
@@ -18,6 +18,7 @@ namespace ItsProbablyRainingOutside {
 
 		private string PreviousLat;
 		private string PreviousLon;
+		private string PreviousCity;
 
 		// Timer code
 		// Cooldown time in seconds (default: 1 minute)
@@ -72,7 +73,7 @@ namespace ItsProbablyRainingOutside {
 		}
 
 		// Ignore the constructor, this is the actual constructor because making an APIHandler is an asynchronous operation
-		static async Task<APIHandler> CreateAsync()
+		public static async Task<APIHandler> CreateAsync()
 		{
 			APIHandler api = new APIHandler();
 
@@ -93,6 +94,9 @@ namespace ItsProbablyRainingOutside {
 			// Use JSON to store and restore the list of cities along with favourited locations
 			string file = await File.ReadAllTextAsync("default_cities.json");
 			CityList = JsonSerializer.Deserialize<List<City>>(file);
+			
+			// Refresh data
+			
 		}
 
 		public async Task<string> Update(string lat, string lon)

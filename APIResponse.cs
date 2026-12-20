@@ -1,22 +1,23 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 
 namespace ItsProbablyRainingOutside
 {
-    class DailyData
+    public class DailyData
     {
         public List<int> weather_code;
         public List<float> temperature_2m_max;
         public List<float> temperature_2m_min;
     }
-    class HourlyData
+    public class HourlyData
     {
         public List<int> weather_code;
         public List<float> temperature_2m;
     }
 
-    class CurrentData
+    public class CurrentData
     {
         public int weather_code;
         public float temperature_2m;
@@ -27,10 +28,10 @@ namespace ItsProbablyRainingOutside
     }
     public class APIResponse
     {
-        DailyData daily;
+        public DailyData? daily;
 
-        HourlyData hourly;
+        public HourlyData? hourly;
 
-        CurrentData current;
+        public CurrentData? current;
     }
 }
