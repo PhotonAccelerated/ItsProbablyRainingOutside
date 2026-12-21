@@ -2,10 +2,16 @@
 {
     public partial class MainPage : ContentPage
     {
-        private readonly Lazy<APIHandler> _ah = new Lazy<APIHandler>(() => await APIHandler.CreateAsync());
+        private APIHandler _ah;
         public MainPage()
         {
             InitializeComponent();
+            AsyncStuff();
+        }
+
+        public async void AsyncStuff()
+        {
+            _ah = await APIHandler.CreateAsync();
         }
 
         public void UpdateWeather(APIResponse payload)
