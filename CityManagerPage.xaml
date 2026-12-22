@@ -9,5 +9,9 @@
             VerticalOptions="Center" />
     </VerticalStackLayout>
     
-    
+    <!-- Leaving note for me:
+        Iterate over the dictionary and create components using the key and value
+        Each component must be dynamically accessible
+        Each component must be able to update itself in the dictionary
+    -->
 </ContentPage>
