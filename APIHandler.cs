@@ -116,12 +116,14 @@ namespace ItsProbablyRainingOutside {
 
 			if (response.IsSuccessStatusCode)
 			{
-				APIResponse deserialized = JsonSerializer.Deserialize<APIResponse>(await response.Content.ReadAsStringAsync());
+				APIResponseRaw deserialized = JsonSerializer.Deserialize<APIResponseRaw>(await response.Content.ReadAsStringAsync());
+				// 
 				Debug.WriteLine(await response.Content.ReadAsStringAsync());
 				if (deserialized.current != null)
 				{
+					Debug.WriteLine(deserialized.current);
 					// Update the cache on the CacheHandler singleton.
-					CacheHandler.Instance.WriteToCache(deserialized);
+					// CacheHandler.Instance.WriteToCache(deserialized);
                     CacheHandler.Instance.CurrentCityName = cityName;
                     return "Success";
 				} else
