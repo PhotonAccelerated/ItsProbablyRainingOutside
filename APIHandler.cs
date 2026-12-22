@@ -5,8 +5,6 @@ using System.Text.Json;
 namespace ItsProbablyRainingOutside {
 	public class APIHandler
 	{
-		// Define a list of latitude and longitude pairs corresponding to different cities
-		public List<City>? CityList { get; private set; }
 
 		// Genuinely this sucks I don't even get minimum wage and I'm paying 9000 euros to work
 		// Pay me and I'll make you a better product
@@ -18,7 +16,7 @@ namespace ItsProbablyRainingOutside {
 
 		private string PreviousLat;
 		private string PreviousLon;
-		private string PreviousCity;
+		public string PreviousCity { get; private set; }
 
 		// Timer code
 		// Cooldown time in seconds (default: 1 minute)
@@ -47,59 +45,51 @@ namespace ItsProbablyRainingOutside {
 			TimeRemaining -= 1;
 		}
 
-
-		// API Requester code
-		public string RequestBuilder(string lat, string lon)
-		{
-			string request = API_URL;
-			request.Concat("forecast?");
-
-			request.Concat($"latitude={lat}");
-			request.Concat($"&longitude={lon}");
-
-			request.Concat($"&temperature_unit={Preferences.Default.Get("TemperatureUnit", "celsius")}");
-			request.Concat($"&wind_speed_unit={Preferences.Default.Get("WindSpeedUnit", "kmh")}");
-
-			request.Concat("&hourly=");
-			request.Concat("temperature_2m,weather_code");
-
-			request.Concat("&current=");
-			request.Concat("temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m");
-
-			request.Concat("&daily=");
-			request.Concat("temperature_2m_max,temperature_2m_min,weather_code");
-
-			return request;
-		}
-
 		// Ignore the constructor, this is the actual constructor because making an APIHandler is an asynchronous operation
+		// POSSIBLY OUTDATED. I REMOVED THE ASYNC METHOD AND IT MIGHT NOT NEED IT ANYMORE
+		// BUT THE TIMER STILL MIGHT
+		// BUT I SHOULD TRY TO MOVE THIS IN THE CONSTRUCTOR LATER
+		// OR NOT
 		public static async Task<APIHandler> CreateAsync()
 		{
 			APIHandler api = new APIHandler();
 
 			api.InitializeTimer();
-			await api.InitializeAsync();
 
 			return api;
 		}
 
 		// do NOT use this. It's private for a reason.
-		private APIHandler()
-		{
+		private APIHandler() {}
 
+
+
+
+        // API Requester code
+        public string RequestBuilder(string lat, string lon)
+        {
+            string request = API_URL;
+            request.Concat("forecast?");
+
+            request.Concat($"latitude={lat}");
+            request.Concat($"&longitude={lon}");
+
+            request.Concat($"&temperature_unit={Preferences.Default.Get("TemperatureUnit", "celsius")}");
+            request.Concat($"&wind_speed_unit={Preferences.Default.Get("WindSpeedUnit", "kmh")}");
+
+            request.Concat("&hourly=");
+            request.Concat("temperature_2m,weather_code");
+
+            request.Concat("&current=");
+            request.Concat("temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m");
+
+            request.Concat("&daily=");
+            request.Concat("temperature_2m_max,temperature_2m_min,weather_code");
+
+            return request;
         }
 
-		private async Task InitializeAsync()
-		{
-			// Use JSON to store and restore the list of cities along with favourited locations
-			string file = await File.ReadAllTextAsync("default_cities.json");
-			CityList = JsonSerializer.Deserialize<List<City>>(file);
-			
-			// Refresh data
-			
-		}
-
-		public async Task<string> Update(string lat, string lon)
+        public async Task<string> Update(string lat, string lon)
 		{
 			string request = RequestBuilder(lat, lon);
 
