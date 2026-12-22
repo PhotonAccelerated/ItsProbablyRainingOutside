@@ -21,5 +21,12 @@
                 ContentTemplate="{DataTemplate local:SettingsPage}"
                 Route="SettingsPage" />
         </Tab>
+
+        <Tab Title="Cities">
+            <ShellContent
+                Title=""
+                ContentTemplate="{DataTemplate local:CityManagerPage}"
+                Route="CityManagerPage" />
+        </Tab>
     </FlyoutItem>
 </Shell>
