@@ -24,11 +24,13 @@
 - WindSpeedUnit: enum (kmh, ms, mph, kn)
 - Theme: enum (light, dark, trian)
 - DefaultCity: string
+- LastCachedResponse: APIResponse
+- LastCachedCity: string
 
 #### Flow
 - init:
 - CacheHandler initializes as singleton
-- APIHandler initializes
+- APIHandler initializes as singleton
 - update:
 - APIHandler receives update request (either taking city name or lat/lon parameters)
 - APIHandler.BuildRequest() runs

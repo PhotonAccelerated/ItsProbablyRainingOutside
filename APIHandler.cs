@@ -1,22 +1,28 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text.Json;
 
 namespace ItsProbablyRainingOutside {
-	public class APIHandler
+	public sealed class APIHandler
 	{
 
 		// Genuinely this sucks I don't even get minimum wage and I'm paying 9000 euros to work
 		// Pay me and I'll make you a better product
 		// I should go on strike. Alas, that's not what the student union is for...
 		// Also, no AI used, not even for research, prommy
-		private static string API_URL = "https://api.open-meteo.com/v1/";
 		private readonly HttpClient _httpClient = new();
 
 
-		private string PreviousLat;
-		private string PreviousLon;
-		public string PreviousCity { get; private set; }
+        // Making APIHandler a singleton because it's bad to initialize it in every class
+        private static readonly APIHandler _ah = new APIHandler();
+        static APIHandler() {}
+        private APIHandler()
+        {
+            InitializeTimer();
+        }
+		public static APIHandler Instance { get { return _ah; } }
+		public string PreviousCity { get; private set; } = Preferences.Default.Get("LastCachedCity", "Galway");
 
 		// Timer code
 		// Cooldown time in seconds (default: 1 minute)
@@ -45,55 +51,59 @@ namespace ItsProbablyRainingOutside {
 			TimeRemaining -= 1;
 		}
 
-		// Ignore the constructor, this is the actual constructor because making an APIHandler is an asynchronous operation
-		// POSSIBLY OUTDATED. I REMOVED THE ASYNC METHOD AND IT MIGHT NOT NEED IT ANYMORE
-		// BUT THE TIMER STILL MIGHT
-		// BUT I SHOULD TRY TO MOVE THIS IN THE CONSTRUCTOR LATER
-		// OR NOT
-		public static async Task<APIHandler> CreateAsync()
-		{
-			APIHandler api = new APIHandler();
-
-			api.InitializeTimer();
-
-			return api;
-		}
-
-		// do NOT use this. It's private for a reason.
-		private APIHandler() {}
-
-
-
+		
 
         // API Requester code
         public string RequestBuilder(string lat, string lon)
         {
-            string request = API_URL;
-            request.Concat("forecast?");
+            string request = "https://api.open-meteo.com/v1/";
 
-            request.Concat($"latitude={lat}");
-            request.Concat($"&longitude={lon}");
+            request += "forecast?";
 
-            request.Concat($"&temperature_unit={Preferences.Default.Get("TemperatureUnit", "celsius")}");
-            request.Concat($"&wind_speed_unit={Preferences.Default.Get("WindSpeedUnit", "kmh")}");
+            request += $"latitude={lat}";
+            request += $"&longitude={lon}";
+            request += $"&temperature_unit={Preferences.Default.Get("TemperatureUnit", "celsius")}";
+            request += $"&wind_speed_unit={Preferences.Default.Get("WindSpeedUnit", "kmh")}";
 
-            request.Concat("&hourly=");
-            request.Concat("temperature_2m,weather_code");
+            request += "&hourly=";
+            request += "temperature_2m,weather_code";
 
-            request.Concat("&current=");
-            request.Concat("temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m");
+            request += "&current=";
+            request += "temperature_2m,weather_code,relative_humidity_2m,apparent_temperature,wind_speed_10m,wind_direction_10m";
 
-            request.Concat("&daily=");
-            request.Concat("temperature_2m_max,temperature_2m_min,weather_code");
+            request += "&daily=";
+            request += "temperature_2m_max,temperature_2m_min,weather_code";
 
+			Debug.WriteLine(request);
             return request;
         }
 
-        public async Task<string> Update(string lat, string lon)
+        public async Task<string> Update(string cityName)
 		{
-			string request = RequestBuilder(lat, lon);
+			// Find lat and lon
+			// what if cache doesn't contain data for CityName? Maybe validation code that ensures APIHandler is only called on valid Dictionary objects
+			// A picker would probably work
+			
 
-			if (PreviousLat == lat && PreviousLon == lon && TimeRemaining > 0)
+			if (!CityListHandler.Instance.CityList.ContainsKey(cityName))
+			{
+				await CityListHandler.Instance.LoadCitiesFromFile();
+
+				// If it's still not in there
+				if (!CityListHandler.Instance.CityList.ContainsKey(cityName)) {
+                    return "City not found in CityList.";
+                }
+
+			}
+
+            string lat = CityListHandler.Instance.CityList[cityName].Lat;
+            string lon = CityListHandler.Instance.CityList[cityName].Lon;
+
+
+            string request = RequestBuilder(lat, lon);
+			Debug.WriteLine(request);
+
+			if (PreviousCity.Equals(cityName) && TimeRemaining > 0)
 			{
 				return $"Failed: Rate limited. Please try again in {TimeRemaining} seconds";
 			}
@@ -106,13 +116,14 @@ namespace ItsProbablyRainingOutside {
 
 			if (response.IsSuccessStatusCode)
 			{
-				var deserialized = JsonSerializer.Deserialize<APIResponse>(await response.Content.ReadAsStringAsync());
-				if (deserialized != null)
+				APIResponse deserialized = JsonSerializer.Deserialize<APIResponse>(await response.Content.ReadAsStringAsync());
+				Debug.WriteLine(await response.Content.ReadAsStringAsync());
+				if (deserialized.current != null)
 				{
 					// Update the cache on the CacheHandler singleton.
-					CacheHandler.Instance.Update(deserialized);
-
-					return "Success";
+					CacheHandler.Instance.WriteToCache(deserialized);
+                    CacheHandler.Instance.CurrentCityName = cityName;
+                    return "Success";
 				} else
 				{
 					return "Failed: Error deserializing data";

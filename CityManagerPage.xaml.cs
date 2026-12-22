@@ -1,8 +1,8 @@
 namespace ItsProbablyRainingOutside;
 
-public partial class CityManager : ContentPage
+public partial class CityManagerPage : ContentPage
 {
-	public CityManager()
+	public CityManagerPage()
 	{
 		InitializeComponent();
 	}

@@ -6,12 +6,13 @@
     <VerticalStackLayout>
         <Label 
             Text="WIP"
-            VerticalOptions="Center" />
+            VerticalOptions="Center" 
+            x:Name="WIP"/>
     </VerticalStackLayout>
     
     <!-- Leaving note for me:
         Iterate over the dictionary and create components using the key and value
         Each component must be dynamically accessible
-        Each component must be able to update itself in the dictionary
+        Each component must be able to update itself in the dictionary  
     -->
 </ContentPage>

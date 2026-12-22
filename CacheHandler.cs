@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 
 namespace ItsProbablyRainingOutside
@@ -20,32 +21,34 @@ namespace ItsProbablyRainingOutside
             get { return _ch; }
         }
 
-        public APIResponse? Cache { get; private set; } = Preferences.Default.Get<APIResponse?>("LastCachedResponse", null);
+        public string CurrentCityName;
+        public APIResponse? Cache { get; private set; } // Preferences.Default.Get<APIResponse?>("LastCachedResponse", null);
 
-        public async void Update(APIResponse newData)
+        public async Task<bool> Update(string CityName)
         {
-            if (newData != null)
+            // Remove the APIResponse newData parameter because APIHandler won't be called directly, only through CacheHandler
+            string APIResponseStatus = await APIHandler.Instance.Update(CityName);
+            Debug.WriteLine(APIResponseStatus);
+            if (APIResponseStatus == "Success")
             {
-                Cache = newData;
-                Preferences.Default.Set("LastCachedResponse", newData);
+                CurrentCityName = CityName;
+                Preferences.Default.Set("LastCachedCity", CityName);
             } else
             {
-                // You know things are getting dire if I'm making methods that don't really need
-                // to be async, async.
-                APIHandler ah = await APIHandler.CreateAsync();
-
-                // Don't worry about this, APIHandler.CreateAsync() ensures that CityList will never be null
-                // It'll at least be populated with default_cities.json.
-                // But it's built in such a way that you won't be able to remove the default cities.
-                // Man I'm glad no one will actually ever seriously use this software.
-
-                // BUT at least "The user needs to be able to add and edit the list of locations"
-                // ISN'T a requirement.
-                await ah.Update(ah.CityList.ElementAt(0).Lat, ah.CityList.ElementAt(0).Lon);
-                // FIXME: Broke CityList, this won't actually work yet
-
-                // FIXME: Also, CacheHandler doesn't actually write to disk yet.
+                Debug.WriteLine($"API request failed with error <{APIResponseStatus}>");
             }
+
+            return true;
+
+            // I don't know why this isn't working, Dispatcher isn't working either
+            // Must be doing something wrong here
+            // MainThread.BeginInvokeOnMainThread(() => { UpdateWeather(APIResponseStatus); });
+        }
+
+        public void WriteToCache(APIResponse newData)
+        {
+            Cache = newData;
+            // Preferences.Default.Set("LastCachedResponse", newData);
         }
 
         public bool IsNull()
