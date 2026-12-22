@@ -11,22 +11,13 @@ namespace ItsProbablyRainingOutside
         private static readonly CacheHandler _ch = new CacheHandler();
 
         // Tells C# compiler not to mark type as beforefieldinit (whatever that means)
-        static CacheHandler()
-        {
+        static CacheHandler() {}
 
-        }
-
-        private CacheHandler()
-        {
-
-        }
+        private CacheHandler() {}
 
         public static CacheHandler Instance
         {
-            get
-            {
-                return _ch;
-            }
+            get { return _ch; }
         }
 
         public APIResponse? Cache { get; private set; } = Preferences.Default.Get<APIResponse?>("LastCachedResponse", null);
@@ -51,7 +42,15 @@ namespace ItsProbablyRainingOutside
                 // BUT at least "The user needs to be able to add and edit the list of locations"
                 // ISN'T a requirement.
                 await ah.Update(ah.CityList.ElementAt(0).Lat, ah.CityList.ElementAt(0).Lon);
+                // FIXME: Broke CityList, this won't actually work yet
+
+                // FIXME: Also, CacheHandler doesn't actually write to disk yet.
             }
+        }
+
+        public bool IsNull()
+        {
+            return Cache == null;
         }
     }
 }
