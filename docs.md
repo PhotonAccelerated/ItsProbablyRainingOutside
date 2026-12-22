@@ -35,3 +35,9 @@
 - Check if params passed is different from cached params AND check if timer has run out
 - APIHandler.Update() runs and makes the request
 - CacheHandler.Update is called
+
+- MainPage constructs:
+- Initializes an APIHandler
+- Attempts to initialize weather displayed based on cached data
+- if null, call CacheHandler.Update()
+- CacheHandler calls APIHandler.Update(), updates Cache, then updates UI
